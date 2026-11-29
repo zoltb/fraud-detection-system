@@ -33,16 +33,16 @@ public class FraudDetectionServiceApplication {
     }
 
     @Bean
-    @Profile("!test") // it runs only if it is not a test
-    public CommandLineRunner testKafka(TransactionGeneratorService generator,
-                                       ApplicationContext context,
-                                       FraudAppConfig config) {
+    @Profile("!test")
+    public CommandLineRunner generateAndExitRunner(TransactionGeneratorService generator,
+                                                   ApplicationContext context,
+                                                   FraudAppConfig config) {
         return args -> {
 
             long delay = config.getGenerator().getInitialDelay();
             int count = config.getGenerator().getTransactionCount();
             Thread.sleep(delay);
-            //Number of trades
+
             generator.generateData(count);
 
             Thread.sleep(5000);
