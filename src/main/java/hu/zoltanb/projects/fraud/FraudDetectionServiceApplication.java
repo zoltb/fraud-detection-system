@@ -3,6 +3,7 @@ package hu.zoltanb.projects.fraud;
 import hu.zoltanb.projects.fraud.config.FraudAppConfig;
 import hu.zoltanb.projects.fraud.service.RedisAndDbCleaner;
 import hu.zoltanb.projects.fraud.transactiongenerator.TransactionGeneratorService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -15,6 +16,7 @@ import org.springframework.web.client.RestClient;
 
 @SpringBootApplication
 @EnableKafka
+@Slf4j
 public class FraudDetectionServiceApplication {
 
     @Autowired
@@ -45,9 +47,8 @@ public class FraudDetectionServiceApplication {
             //Number of trades
             generator.generateData(count);
 
-            System.out.println("All transactions are sent to Kafka!");
             Thread.sleep(5000);
-            System.out.println("Shutting down...");
+            log.info("Shutting down...");
 
             SpringApplication.exit(context, () -> 0);
             System.exit(0);
