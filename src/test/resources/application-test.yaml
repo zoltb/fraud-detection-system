@@ -3,9 +3,11 @@ app:
     enabled: false
 
 spring:
-  redis:
-    host: localhost
-    port: 6380
+  data:
+    redis:
+      host: localhost
+      port: 6380
+
   datasource:
     url: 'jdbc:h2:mem:fraud_test_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE'
     username: sa
@@ -15,15 +17,11 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-      properties:
-        hibernate:
 
   kafka:
     admin:
       auto-create: false
     bootstrap-servers: 'localhost:39092'
-    consumer-group: fraud-detection-group-test
-    topic: transactions
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
