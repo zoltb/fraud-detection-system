@@ -39,7 +39,7 @@ public class FraudAppConfig {
     @Data
     public static class Generator {
         // Getters and Setters or @Data annotation from Lombok)
-        private String apiUrl;
+        private String baseUrl;
         private int transactionCount;
         private long initialDelay; // eg.: in YAML-ben: initial-delay
 

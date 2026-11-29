@@ -28,6 +28,8 @@ import static org.mockito.Mockito.*;
 @MockitoSettings(strictness = Strictness.LENIENT)
 public class TransactionGeneratorServiceTest {
 
+    private static final String BASE_URL = "http://localhost:8080";
+
     @Mock
     private TransactionProducer producer;
     @Mock
@@ -49,7 +51,8 @@ public class TransactionGeneratorServiceTest {
         var mockGen = mock(FraudAppConfig.Generator.class);
         when(config.getGenerator()).thenReturn(mockGen);
         when(mockGen.getSleepMs()).thenReturn(0);
-        when(mockGen.getApiUrl()).thenReturn("http://localhost");
+        when(mockGen.getBaseUrl()).thenReturn(BASE_URL);
+
         // the created mockbuilder will run
         service = new TransactionGeneratorService(producer, restClientBuilder, config);
     }
@@ -57,6 +60,12 @@ public class TransactionGeneratorServiceTest {
     @Nested
     @DisplayName("Successful process")
     class PositiveFlows {
+
+        @Test
+        @DisplayName("Uses base URL from config")
+        void shouldUseURLFromConfig() {
+            verify(restClientBuilder).baseUrl(BASE_URL);
+        }
 
         @Test
         @DisplayName("Testing data generation and incrementation")

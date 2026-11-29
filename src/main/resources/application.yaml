@@ -79,6 +79,7 @@ fraud:
     min-amount: 50
     max-amount: 10000
     sleep-ms: 10
+    base-url: ${MOCK_BASE_URL:http://localhost:8080}
 
 logging:
   level:

@@ -30,7 +30,7 @@ public class TransactionGeneratorService {
 
         this.producer = producer;
         this.config = config;
-        this.restClient = restClientBuilder.baseUrl("http://localhost:8080").build();
+        this.restClient = restClientBuilder.baseUrl(config.getGenerator().getBaseUrl()).build();
     }
 
     public void generateData(int count) throws InterruptedException {
@@ -43,7 +43,7 @@ public class TransactionGeneratorService {
             try {
                 // GET API
                 Transaction apiTx = restClient.get()
-                        .uri("http://localhost:8080/api/mock/transactions")
+                        .uri("/api/mock/transactions")
                         .retrieve()
                         .body(Transaction.class);
 

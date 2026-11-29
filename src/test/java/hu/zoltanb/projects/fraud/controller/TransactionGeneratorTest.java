@@ -13,6 +13,7 @@ import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.client.RestClientTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -27,8 +28,12 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
 @ActiveProfiles("test")
-@TestPropertySource(properties = "app.scheduling.enabled=true")
+@TestPropertySource(properties = {
+        "app.scheduling.enabled=true",
+        "fraud.generator.base-url=http://localhost:8080"
+})
 @RestClientTest(TransactionGeneratorService.class)
+@Import(FraudAppConfig.class)
 class TransactionGeneratorTest {
     @Autowired
     private TransactionGeneratorService generatorService;
@@ -42,16 +47,9 @@ class TransactionGeneratorTest {
     @MockBean
     private TransactionProducer producer; // Mock it to avoid calling the real Kafka
 
-    @MockBean(answer = Answers.RETURNS_DEEP_STUBS)
-    private FraudAppConfig config;
-
-    private FraudAppConfig.Generator generator = new FraudAppConfig.Generator();
-
     @BeforeEach
     void setUp() {
-        given(config.getGenerator()).willReturn(generator);
-
-        mockServer.reset();
+       mockServer.reset();
     }
 
     @Test
