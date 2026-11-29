@@ -4,7 +4,6 @@ import hu.zoltanb.projects.fraud.config.FraudAppConfig;
 import hu.zoltanb.projects.fraud.service.RedisAndDbCleaner;
 import hu.zoltanb.projects.fraud.transactiongenerator.TransactionGeneratorService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -18,9 +17,6 @@ import org.springframework.web.client.RestClient;
 @EnableKafka
 @Slf4j
 public class FraudDetectionServiceApplication {
-
-    @Autowired
-    private FraudAppConfig config;
 
     @Bean
     public RestClient restClient() {
@@ -38,7 +34,9 @@ public class FraudDetectionServiceApplication {
 
     @Bean
     @Profile("!test") // it runs only if it is not a test
-    public CommandLineRunner testKafka(TransactionGeneratorService generator, ApplicationContext context) {
+    public CommandLineRunner testKafka(TransactionGeneratorService generator,
+                                       ApplicationContext context,
+                                       FraudAppConfig config) {
         return args -> {
 
             long delay = config.getGenerator().getInitialDelay();
