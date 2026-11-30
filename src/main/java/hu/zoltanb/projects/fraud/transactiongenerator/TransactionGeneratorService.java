@@ -35,9 +35,9 @@ public class TransactionGeneratorService {
 
     public void generateData(int count) throws InterruptedException {
         var gen = config.getGenerator();
-
+        int handedToProducer = 0;
         long startTime = System.currentTimeMillis();
-        log.info("Starting generation and sending of {} message...", count);
+        log.info("Starting generation and sending of {} transactions...", count);
 
         for (int i = 0; i < count; i++) {
             try {
@@ -56,16 +56,20 @@ public class TransactionGeneratorService {
 
                     // sending to Kafka
                     producer.sendTransaction(finalTx);
+                    handedToProducer++;
                 }
             } catch (Exception e) {
-                System.err.println("Error during API call: " + e.getMessage());
+                log.error("Failed to generate or send transaction #{}", i + 1, e);
             }
             //Thread.sleep(gen.getSleepMs());
         }
 
         long duration = System.currentTimeMillis() - startTime;
         statsLog.info("=================================================================");
-        statsLog.info("PRODUCER is ready, the: {} messages were sent in {} ms.", count, duration);
+        statsLog.info("PRODUCER is ready, {}/{} transactions were handed to producer in {} ms.",
+                handedToProducer,
+                count,
+                duration);
         statsLog.info("=================================================================");
         //reportingHelper.LogFinalStatistics();
     }
