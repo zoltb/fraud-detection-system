@@ -33,8 +33,7 @@ public class TransactionGeneratorService {
         this.restClient = restClientBuilder.baseUrl(config.getGenerator().getBaseUrl()).build();
     }
 
-    public void generateData(int count) throws InterruptedException {
-        var gen = config.getGenerator();
+    public void generateData(int count) {
         int handedToProducer = 0;
         long startTime = System.currentTimeMillis();
         log.info("Starting generation and sending of {} transactions...", count);
@@ -61,7 +60,6 @@ public class TransactionGeneratorService {
             } catch (Exception e) {
                 log.error("Failed to generate or send transaction #{}", i + 1, e);
             }
-            //Thread.sleep(gen.getSleepMs());
         }
 
         long duration = System.currentTimeMillis() - startTime;
