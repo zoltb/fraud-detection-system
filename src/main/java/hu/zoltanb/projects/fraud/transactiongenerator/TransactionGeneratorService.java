@@ -19,7 +19,6 @@ public class TransactionGeneratorService {
     private final TransactionProducer producer;
     private final RestClient restClient;
     private final FraudAppConfig config;
-    //Transaction ID need to be incremental and unique
     private final AtomicLong txIdCounter = new AtomicLong(1);
     private static final org.slf4j.Logger statsLog = org.slf4j.LoggerFactory.getLogger("REPORT");
 
@@ -40,20 +39,17 @@ public class TransactionGeneratorService {
 
         for (int i = 0; i < count; i++) {
             try {
-                // GET API
                 Transaction apiTx = restClient.get()
                         .uri("/api/mock/transactions")
                         .retrieve()
                         .body(Transaction.class);
 
                 if (apiTx != null) {
-                    //Add transaction ID and date
                     Transaction finalTx = apiTx.toBuilder()
                             .transactionId(txIdCounter.getAndIncrement())
                             .createdAt(LocalDateTime.now())
                             .build();
 
-                    // sending to Kafka
                     producer.sendTransaction(finalTx);
                     handedToProducer++;
                 }
@@ -69,6 +65,5 @@ public class TransactionGeneratorService {
                 count,
                 duration);
         statsLog.info("=================================================================");
-        //reportingHelper.LogFinalStatistics();
     }
 }
