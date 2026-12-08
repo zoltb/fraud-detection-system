@@ -58,7 +58,7 @@ spring:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
-        spring.json.trusted.packages: "*"
+        spring.json.trusted.packages: "hu.zoltanb.projects.fraud.model"
         spring.json.value.default.type: "hu.zoltanb.projects.fraud.model.Transaction"
 
 fraud:
