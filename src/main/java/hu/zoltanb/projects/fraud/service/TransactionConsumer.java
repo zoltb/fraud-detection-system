@@ -26,9 +26,7 @@ public class TransactionConsumer {
     private final FraudDetectionService fraudService;
 
     @Transactional
-    @KafkaListener(
-            topics = "${app.kafka.topic}",
-            concurrency = "3")
+    @KafkaListener(topics = "${app.kafka.topic}")
     public void consume(List<ConsumerRecord<String, Transaction>> records, Acknowledgment acknowledgment) {
 
         List<TransactionEntity> entitiesToSave = new ArrayList<>();

@@ -3,7 +3,7 @@ app:
     enabled: true
   kafka:
     topic: transactions
-    partitions: 3 # just for fun
+    partitions: 3
 
 spring:
   # 1. Block Docker Compose Lifecycle Manager
@@ -46,6 +46,7 @@ spring:
     listener:
       type: batch
       ack-mode: manual
+      concurrency: ${app.kafka.partitions}   # one thread per partition (single app instance)
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
