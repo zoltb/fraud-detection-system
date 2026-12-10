@@ -18,7 +18,6 @@ public class TransactionGeneratorService {
 
     private final TransactionProducer producer;
     private final RestClient restClient;
-    private final FraudAppConfig config;
     private final AtomicLong txIdCounter = new AtomicLong(1);
     private static final org.slf4j.Logger statsLog = org.slf4j.LoggerFactory.getLogger("REPORT");
 
@@ -28,7 +27,6 @@ public class TransactionGeneratorService {
                                        FraudAppConfig config) {
 
         this.producer = producer;
-        this.config = config;
         this.restClient = restClientBuilder.baseUrl(config.getGenerator().getBaseUrl()).build();
     }
 
