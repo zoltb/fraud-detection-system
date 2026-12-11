@@ -4,6 +4,8 @@ import hu.zoltanb.projects.fraud.config.FraudAppConfig;
 import hu.zoltanb.projects.fraud.model.Transaction;
 import hu.zoltanb.projects.fraud.service.TransactionProducer;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -19,7 +21,7 @@ public class TransactionGeneratorService {
     private final TransactionProducer producer;
     private final RestClient restClient;
     private final AtomicLong txIdCounter = new AtomicLong(1);
-    private static final org.slf4j.Logger statsLog = org.slf4j.LoggerFactory.getLogger("REPORT");
+    private static final Logger statsLog = LoggerFactory.getLogger("REPORT");
 
 
     public TransactionGeneratorService(TransactionProducer producer,
