@@ -133,7 +133,7 @@ dev environment.
 
 ```
 docker compose -f compose-test.yaml up -d
-./mvnw clean test          # Windows with PowerShell: .\mvnw.cmd clean test
+./mvnw clean verify          # Windows with PowerShell: .\mvnw.cmd clean verify
 docker compose -f compose-test.yaml down
 ```
 
