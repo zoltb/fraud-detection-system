@@ -57,7 +57,7 @@ jobs:
           cache: maven
 
       - name: Build and Test with Maven
-        run: mvn clean test
+        run: mvn clean verify
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v5
