@@ -79,6 +79,7 @@ class TransactionGeneratorTest {
 
         Transaction finalTx = captor.getValue();
         assertThat(finalTx.getUserId()).isEqualTo(EXPECTED_USER_ID);
+        assertThat(finalTx.getMerchantId()).isEqualTo(EXPECTED_MERCHANT_ID);
         assertThat(finalTx.getTransactionId()).isNotNull(); // From AtomicLong
         assertThat(finalTx.getCreatedAt()).isNotNull();    // From LocalDateTime.now()
         assertThat(finalTx.getAmount()).isEqualByComparingTo(EXPECTED_AMOUNT);
