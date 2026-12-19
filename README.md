@@ -137,6 +137,8 @@ docker compose -f compose-test.yaml up -d
 docker compose -f compose-test.yaml down
 ```
 
+Unit tests run in the `test` phase (Maven Surefire). Integration tests (`*IT`, e.g. the end-to-end Kafka flow) run in the `verify` phase (Maven Failsafe), so `./mvnw clean test` alone skips them. The CI pipeline runs `verify`, and the coverage report includes both.
+
 ### Troubleshooting
 - **`password authentication failed for user "user"`** – another PostgreSQL (for example a local Windows
   service) is listening on port 5432. Stop it, or check with `netstat -ano | findstr :5432`.
